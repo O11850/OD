@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Heartfelt Words</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      text-align: center;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      color: #2c3e50;
+      margin-top: 80px;
+    }
+    h1 {
+      font-size: 40px;
+      color: #b03a2e;
+    }
+    button {
+      padding: 12px 24px;
+      font-size: 50px;
+      background: #c0392b;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 30px;
+    }
+    button:hover {
+      background: #922b21;
+    }
+    #message {
+      margin-top: 50px;
+      font-size: 40px;
+      font-style: italic;
+      color: #1c2833;
+      transition: opacity 0.8s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <h1>...Every Click Reveals My....</h1>
+  <button onclick="showMessage()">Reveal</button>
+  <div id="message"></div>
+
+  <script>
+    const messages = [
+      "I tried to find the right words, but none where found CASSA.",
+      "Every time I see you, the world feels brighter.",
+      "You are not just in my thoughts—you live in my heart.",
+      "Without you, my days feel incomplete.",
+      "I don’t just admire you… I love you, deeply and endlessly."
+    ];
+
+    let index = 0;
+
+    function showMessage() {
+      const messageDiv = document.getElementById("message");
+      messageDiv.style.opacity = 0;
+      setTimeout(() => {
+        messageDiv.textContent = messages[index];
+        messageDiv.style.opacity = 1;
+        index = (index + 1) % messages.length;
+      }, 500);
+    }
+  </script>
+</body>
+</html>
